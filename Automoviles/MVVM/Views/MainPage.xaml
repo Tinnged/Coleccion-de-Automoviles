@@ -1,0 +1,305 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Automoviles.MVVM.Convertidores"
+             x:Class="Automoviles.MainPage"
+             BackgroundColor="#0F0F0F">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Convertidores -->
+            <converters:StringToBoolConverter x:Key="StringToBoolConverter" />
+            <converters:CountToBoolConverter x:Key="CountToBoolConverter" />
+
+            <!-- Gradientes -->
+            <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#667eea" Offset="0.0" />
+                <GradientStop Color="#764ba2" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <!-- Estilos -->
+            <Style x:Key="ModernCard" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="#1A1A1A" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="Padding" Value="25" />
+                <Setter Property="Margin" Value="15,10" />
+            </Style>
+
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="Background" Value="{StaticResource PrimaryGradient}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="25" />
+                <Setter Property="HeightRequest" Value="55" />
+                <Setter Property="Margin" Value="10,15" />
+            </Style>
+
+            <Style x:Key="SecondaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#FF6B6B" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="HeightRequest" Value="50" />
+                <Setter Property="Margin" Value="10,15" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <StackLayout Spacing="0">
+
+            <!-- Encabezado -->
+            <Frame BackgroundColor="Transparent" 
+                   Background="{StaticResource PrimaryGradient}"
+                   HasShadow="False" CornerRadius="0" Padding="30,40,30,30">
+                <StackLayout>
+                    <Label Text="🚗" FontSize="40" HorizontalOptions="Center" Margin="0,0,0,10"/>
+                    <Label Text="AutoRegistro" 
+                           FontSize="32" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                    <Label Text="Gestiona tu colección automotriz" 
+                           FontSize="16" 
+                           TextColor="#E0E0E0" 
+                           HorizontalOptions="Center" 
+                           Margin="0,5,0,0"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- Tarjeta del Formulario Principal -->
+            <Frame Style="{StaticResource ModernCard}">
+                <StackLayout Spacing="20">
+
+                    <!-- Título del Formulario -->
+                    <Label Text="Agregar Nuevo Vehículo" 
+                           FontSize="24" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+
+                    <!-- Marca -->
+                    <StackLayout>
+                        <Label Text="MARCA" FontSize="12" TextColor="#888888" FontAttributes="Bold" Margin="0,0,0,5"/>
+                        <Frame BackgroundColor="#2D2D30" CornerRadius="15" Padding="15,0" HasShadow="False">
+                            <Picker ItemsSource="{Binding Marcas}"
+                                    SelectedItem="{Binding NuevoAutomovil.Marca}"
+                                    Title="Seleccionar Marca"
+                                    TextColor="White"
+                                    TitleColor="#999999" />
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Modelo -->
+                    <StackLayout>
+                        <Label Text="MODELO" FontSize="12" TextColor="#888888" FontAttributes="Bold" Margin="0,0,0,5"/>
+                        <Frame BackgroundColor="#2D2D30" CornerRadius="15" Padding="15,0" HasShadow="False">
+                            <Picker ItemsSource="{Binding Modelos}"
+                                    SelectedItem="{Binding NuevoAutomovil.Modelo}"
+                                    Title="Seleccionar Modelo"
+                                    TextColor="White"
+                                    TitleColor="#999999" />
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Año -->
+                    <StackLayout>
+                        <Label Text="AÑO" FontSize="12" TextColor="#888888" FontAttributes="Bold" Margin="0,0,0,5"/>
+                        <Frame BackgroundColor="#2D2D30" CornerRadius="15" Padding="15,0" HasShadow="False">
+                            <Entry Text="{Binding NuevoAutomovil.Año}" 
+                                   Placeholder="Ingresa el año del vehículo"
+                                   Keyboard="Numeric"
+                                   TextColor="White"
+                                   PlaceholderColor="#999999"
+                                   BackgroundColor="Transparent" />
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Descripción -->
+                    <StackLayout>
+                        <Label Text="DESCRIPCIÓN" FontSize="12" TextColor="#888888" FontAttributes="Bold" Margin="0,0,0,5"/>
+                        <Frame BackgroundColor="#2D2D30" CornerRadius="15" Padding="15" HasShadow="False">
+                            <Editor Text="{Binding NuevoAutomovil.Descripcion}"
+                                    Placeholder="Describe tu vehículo..."
+                                    HeightRequest="100"
+                                    TextColor="White"
+                                    PlaceholderColor="#999999"
+                                    BackgroundColor="Transparent" />
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Características -->
+                    <StackLayout>
+                        <Label Text="CARACTERÍSTICAS ESPECIALES" FontSize="12" TextColor="#888888" FontAttributes="Bold" Margin="0,0,0,5"/>
+                        <Frame BackgroundColor="#2D2D30" CornerRadius="15" Padding="15" HasShadow="False">
+                            <Editor Text="{Binding NuevoAutomovil.Caracteristicas}"
+                                    Placeholder="Características especiales, equipamiento, etc..."
+                                    HeightRequest="100"
+                                    TextColor="White"
+                                    PlaceholderColor="#999999"
+                                    BackgroundColor="Transparent" />
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Sección de Imagen -->
+                    <StackLayout>
+                        <Label Text="FOTO DEL VEHÍCULO" FontSize="12" TextColor="#888888" FontAttributes="Bold" Margin="0,0,0,5"/>
+                        <Frame BackgroundColor="#2D2D30" CornerRadius="15" Padding="20" HasShadow="False">
+                            <StackLayout>
+                                <Button Text="📷 Seleccionar Foto" 
+                                        Command="{Binding SeleccionarImagenCommand}"
+                                        BackgroundColor="#4ECDC4"
+                                        TextColor="White"
+                                        FontSize="16"
+                                        CornerRadius="12"
+                                        HeightRequest="50" />
+
+                                <!-- Vista Previa de Imagen -->
+                                <Frame IsVisible="{Binding NuevoAutomovil.Imagen, Converter={StaticResource StringToBoolConverter}}"
+                                       BackgroundColor="#1A1A1A"
+                                       CornerRadius="15"
+                                       Padding="10"
+                                       Margin="0,15,0,0">
+                                    <StackLayout>
+                                        <Label Text="📸 Vista previa:" FontSize="14" TextColor="#CCCCCC" Margin="0,0,0,10"/>
+                                        <Image Source="{Binding NuevoAutomovil.Imagen}"
+                                               HeightRequest="200"
+                                               Aspect="AspectFit"
+                                               BackgroundColor="#0F0F0F" />
+                                    </StackLayout>
+                                </Frame>
+                            </StackLayout>
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- ✅ BOTONES PRINCIPALES - SIEMPRE VISIBLES -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="0,20,0,0">
+                        <Button Grid.Column="0"
+                                Text="🗑️ Limpiar"
+                                Command="{Binding LimpiarCommand}"
+                                Style="{StaticResource SecondaryButton}" />
+                        <Button Grid.Column="1"
+                                Text="✨ Agregar Vehículo"
+                                Command="{Binding AgregarCommand}"
+                                Style="{StaticResource PrimaryButton}" />
+                    </Grid>
+
+                </StackLayout>
+            </Frame>
+
+            <!-- Sección de Lista de Vehículos -->
+            <Frame Style="{StaticResource ModernCard}" 
+                   IsVisible="{Binding Automoviles.Count, Converter={StaticResource CountToBoolConverter}}">
+                <StackLayout>
+
+                    <!-- Encabezado de Lista -->
+                    <Label Text="Tu Colección" 
+                           FontSize="22" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,20" />
+
+                    <!-- Tarjetas de Vehículos -->
+                    <CollectionView ItemsSource="{Binding Automoviles}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame BackgroundColor="#2A2A2A" 
+                                       CornerRadius="15" 
+                                       Padding="20" 
+                                       Margin="0,10" 
+                                       HasShadow="True">
+                                    <Grid RowDefinitions="Auto,Auto" RowSpacing="15">
+
+                                        <!-- Información del Vehículo -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="80,*,60" ColumnSpacing="15">
+
+                                            <!-- Imagen -->
+                                            <Frame Grid.Column="0" 
+                                                   BackgroundColor="#333333"
+                                                   CornerRadius="10"
+                                                   Padding="5"
+                                                   HasShadow="False">
+                                                <Image Source="{Binding Imagen}"
+                                                       HeightRequest="60"
+                                                       WidthRequest="60"
+                                                       Aspect="AspectFill" />
+                                            </Frame>
+
+                                            <!-- Información -->
+                                            <StackLayout Grid.Column="1" VerticalOptions="Center">
+                                                <Label Text="{Binding Marca}"
+                                                       FontSize="16"
+                                                       FontAttributes="Bold"
+                                                       TextColor="White" />
+                                                <Label Text="{Binding Descripcion}"
+                                                       FontSize="14"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#CCCCCC" />
+                                                <Label Text="{Binding Caracteristicas}"
+                                                       FontSize="12"
+                                                       TextColor="#CCCCCC"
+                                                       LineBreakMode="TailTruncation" />
+                                            </StackLayout>
+
+                                            <!-- Año -->
+                                            <Label Grid.Column="2" 
+                                                   Text="{Binding Año}"
+                                                   FontSize="14"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#4ECDC4"
+                                                   VerticalOptions="Center"
+                                                   HorizontalOptions="Center" />
+                                        </Grid>
+
+                                        <!-- Botones de Acción -->
+                                        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+                                            <Button Grid.Column="0"
+                                                    Text="✏️ Editar"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, 
+                                                             Path=BindingContext.EditarCommand}"
+                                                    CommandParameter="{Binding .}"
+                                                    BackgroundColor="#4ECDC4"
+                                                    TextColor="White"
+                                                    FontSize="12"
+                                                    CornerRadius="10"
+                                                    HeightRequest="35" />
+
+                                            <Button Grid.Column="1"
+                                                    Text="🗑️ Eliminar"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, 
+                                                             Path=BindingContext.EliminarCommand}"
+                                                    CommandParameter="{Binding .}"
+                                                    BackgroundColor="#FF6B6B"
+                                                    TextColor="White"
+                                                    FontSize="12"
+                                                    CornerRadius="10"
+                                                    HeightRequest="35" />
+                                        </Grid>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+            </Frame>
+
+            <!-- Pie de página -->
+            <StackLayout Padding="30" Spacing="10">
+                <Label Text="App AutoRegistro" 
+                       FontSize="16" 
+                       TextColor="#666666" 
+                       HorizontalOptions="Center" 
+                       FontAttributes="Bold" />
+                <Label Text="©Gabriel Porras" 
+                       FontSize="12" 
+                       TextColor="#444444" 
+                       HorizontalOptions="Center" />
+            </StackLayout>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
